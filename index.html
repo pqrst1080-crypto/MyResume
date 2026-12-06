@@ -13,23 +13,24 @@
 :root{
   --bg:#07111d;
   --bg-elev:#0c1a2c;
-  --bg-card:rgba(13, 27, 46, 0.74);
-  --bg-card-hover:rgba(18, 36, 61, 0.92);
+  --bg-card:rgba(13, 27, 46, 0.72);
+  --bg-card-hover:rgba(18, 36, 61, 0.9);
   --text:#ecf2fa;
   --muted:#94a8c4;
   --subtle:#697e9c;
   --accent:#f2a900;
   --accent-soft:rgba(242, 169, 0, 0.13);
-  --accent-glow:rgba(242, 169, 0, 0.28);
+  --accent-glow:rgba(242, 169, 0, 0.3);
   --blue:#78b2ff;
   --blue-soft:rgba(120, 178, 255, 0.12);
-  --border:rgba(148, 179, 214, 0.14);
-  --border-hover:rgba(242, 169, 0, 0.42);
+  --border:rgba(148, 179, 214, 0.15);
+  --border-hover:rgba(242, 169, 0, 0.45);
   --head:"Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --body:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --serif:"Newsreader", Georgia, serif;
   --radius:14px;
-  --shadow:0 18px 45px rgba(2, 8, 16, 0.45);
+  --shadow:0 18px 45px rgba(2, 8, 16, 0.5);
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after{box-sizing:border-box}
@@ -43,20 +44,68 @@ body{
   overflow-x:hidden;
 }
 
-/* Subtle page-level ambient lighting */
-body::before{
-  content:"";
+/* Interactive geometric constellation canvas */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.75;
+}
+
+/* Soft drifting atmospheric color orbs */
+.ambient-orbs{
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:-1;
-  background:
-    radial-gradient(620px 520px at 14% 18%, rgba(120, 178, 255, 0.09), transparent 70%),
-    radial-gradient(560px 480px at 88% 12%, rgba(242, 169, 0, 0.07), transparent 70%),
-    radial-gradient(700px 560px at 50% 92%, rgba(24, 62, 114, 0.14), transparent 75%);
+  z-index:0;
+  overflow:hidden;
+}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.18;
+  will-change:transform;
+}
+.orb-1{
+  width:520px; height:520px;
+  top:-120px; left:-80px;
+  background:radial-gradient(circle, #4f93f7, transparent 70%);
+  animation:floatOrb1 22s ease-in-out infinite alternate;
+}
+.orb-2{
+  width:460px; height:460px;
+  top:10%; right:-100px;
+  background:radial-gradient(circle, #f2a900, transparent 70%);
+  opacity:.13;
+  animation:floatOrb2 26s ease-in-out infinite alternate;
+}
+.orb-3{
+  width:580px; height:580px;
+  bottom:-180px; left:35%;
+  background:radial-gradient(circle, #1f539c, transparent 70%);
+  opacity:.2;
+  animation:floatOrb3 30s ease-in-out infinite alternate;
+}
+@keyframes floatOrb1{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(80px, 60px, 0) scale(1.12)}
+}
+@keyframes floatOrb2{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-70px, 90px, 0) scale(1.15)}
+}
+@keyframes floatOrb3{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(60px, -70px, 0) scale(1.08)}
 }
 
-a{color:var(--blue); text-underline-offset:3px; transition:color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease}
+header.top, main, footer{position:relative; z-index:2}
+
+a{color:var(--blue); text-underline-offset:3px; transition:color .22s ease, border-color .22s ease, background .22s ease, transform .25s var(--ease-out), box-shadow .25s ease}
 a:hover{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
 
@@ -65,15 +114,32 @@ p{margin:0}
 
 .wrap{max-width:1140px; margin:0 auto; padding:0 1.6rem}
 
-/* Top Navigation */
+/* Top Navigation + Live Scroll Progress Bar */
 header.top{
   position:sticky;
   top:0;
   z-index:40;
-  background:rgba(7, 17, 29, 0.78);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  background:rgba(7, 17, 29, 0.74);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid var(--border);
+  transition:background .3s ease, box-shadow .3s ease;
+}
+header.top.scrolled{
+  background:rgba(7, 17, 29, 0.9);
+  box-shadow:0 10px 30px rgba(2, 8, 16, 0.45);
+}
+.scroll-progress{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  height:2px;
+  width:100%;
+  transform-origin:left center;
+  transform:scaleX(0);
+  background:linear-gradient(90deg, var(--blue), var(--accent), #ffd369);
+  box-shadow:0 0 10px rgba(242, 169, 0, 0.55);
+  will-change:transform;
 }
 header.top .wrap{
   display:flex;
@@ -91,7 +157,11 @@ header.top .wrap{
   text-decoration:none;
   letter-spacing:-0.01em;
 }
-.brand svg{width:26px; height:26px; flex-shrink:0}
+.brand svg{
+  width:28px; height:28px; flex-shrink:0;
+  transition:transform .5s var(--ease-out);
+}
+.brand:hover svg{transform:rotate(45deg) scale(1.06)}
 nav{
   display:flex;
   align-items:center;
@@ -110,10 +180,10 @@ nav a::after{
   position:absolute;
   left:0; right:0; bottom:-2px;
   height:2px;
-  background:var(--accent);
+  background:linear-gradient(90deg, var(--accent), var(--blue));
   transform:scaleX(0);
   transform-origin:left;
-  transition:transform .22s ease;
+  transition:transform .28s var(--ease-out);
 }
 nav a:hover, nav a.active{color:var(--text)}
 nav a:hover::after, nav a.active::after{transform:scaleX(1)}
@@ -122,14 +192,20 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   align-items:center;
   gap:.4rem;
   font:600 .86rem var(--head);
-  padding:.5rem .95rem;
+  padding:.5rem 1rem;
   border-radius:999px;
   background:var(--accent-soft);
   border:1px solid rgba(242, 169, 0, 0.38);
   color:var(--accent);
   text-decoration:none;
 }
-.nav-cta:hover{background:var(--accent); color:#07111d; border-color:var(--accent)}
+.nav-cta:hover{
+  background:var(--accent);
+  color:#07111d;
+  border-color:var(--accent);
+  transform:translateY(-1px);
+  box-shadow:0 6px 20px rgba(242, 169, 0, 0.28);
+}
 
 /* Hero — Portrait on the LEFT blended seamlessly with background */
 .hero-band{
@@ -149,28 +225,41 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   align-items:center;
   justify-content:center;
   min-height:480px;
+  transition:transform .45s var(--ease-out);
+  will-change:transform;
 }
-/* Soft ambient glow matching the portrait's cool left / warm amber right rim light */
+/* Breathing dual-tone aura behind portrait */
 .portrait-stage::before{
   content:"";
   position:absolute;
-  inset:6% 4% 8% 4%;
+  inset:5% 3% 7% 3%;
   border-radius:50%;
   background:
-    radial-gradient(circle at 72% 40%, rgba(242, 169, 0, 0.22), transparent 56%),
-    radial-gradient(circle at 28% 55%, rgba(120, 178, 255, 0.16), transparent 60%);
-  filter:blur(34px);
+    radial-gradient(circle at 72% 40%, rgba(242, 169, 0, 0.26), transparent 56%),
+    radial-gradient(circle at 28% 55%, rgba(120, 178, 255, 0.19), transparent 60%);
+  filter:blur(36px);
   z-index:0;
   pointer-events:none;
+  animation:haloPulse 7s ease-in-out infinite alternate;
 }
+@keyframes haloPulse{
+  0%{opacity:.78; transform:scale(0.97)}
+  100%{opacity:1; transform:scale(1.04)}
+}
+
 .portrait-geo{
   position:absolute;
-  width:108%;
-  max-width:470px;
+  width:110%;
+  max-width:480px;
   aspect-ratio:1;
   z-index:0;
-  opacity:.34;
+  opacity:.38;
   pointer-events:none;
+  animation:slowSpin 75s linear infinite;
+}
+@keyframes slowSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
 .portrait-geo polygon{
   fill:none;
@@ -178,32 +267,33 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   stroke-width:1.1;
   stroke-dasharray:1;
   stroke-dashoffset:1;
-  animation:draw 2.6s ease forwards;
+  animation:draw 2.6s var(--ease-out) forwards;
 }
-.portrait-geo polygon:nth-child(3n){stroke:rgba(242, 169, 0, 0.65); stroke-width:1.5}
+.portrait-geo polygon:nth-child(3n){stroke:rgba(242, 169, 0, 0.72); stroke-width:1.5}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 .portrait-blend{
   position:relative;
   z-index:1;
   width:100%;
-  max-width:440px;
-  aspect-ratio:3 / 4;
-  /* Multi-axis gradient mask so all four edges dissolve cleanly into #07111d */
-  -webkit-mask-image:
-    radial-gradient(ellipse 84% 88% at 50% 44%, #000 56%, rgba(0,0,0,0.85) 70%, transparent 98%);
-  mask-image:
-    radial-gradient(ellipse 84% 88% at 50% 44%, #000 56%, rgba(0,0,0,0.85) 70%, transparent 98%);
+  max-width:430px;
+  aspect-ratio:868 / 1024;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 74%, rgba(0,0,0,0.6) 89%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 0%, #000 74%, rgba(0,0,0,0.6) 89%, transparent 100%);
+  animation:heroFadeScale 1s var(--ease-out) both;
 }
 .portrait-blend img{
   display:block;
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:center top;
-  filter:contrast(1.03) saturate(1.04);
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 18px 34px rgba(2, 8, 16, 0.55)) contrast(1.03) saturate(1.02);
   user-select:none;
+  transition:transform .65s var(--ease-out);
 }
+.portrait-stage:hover .portrait-blend img{transform:scale(1.025)}
+
 /* Extra bottom mist to dissolve shoulders into the page canvas */
 .portrait-stage::after{
   content:"";
@@ -217,7 +307,25 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   background:linear-gradient(to top, var(--bg) 14%, rgba(7, 17, 29, 0.72) 55%, transparent 100%);
 }
 
-/* Right-hand Hero Content */
+/* Staggered Hero Entrance */
+@keyframes heroFadeUp{
+  from{opacity:0; transform:translateY(22px)}
+  to{opacity:1; transform:translateY(0)}
+}
+@keyframes heroFadeScale{
+  from{opacity:0; transform:scale(0.95) translateY(12px)}
+  to{opacity:1; transform:scale(1) translateY(0)}
+}
+.hero-copy > *{
+  animation:heroFadeUp .8s var(--ease-out) both;
+}
+.hero-copy > :nth-child(1){animation-delay:.08s}
+.hero-copy > :nth-child(2){animation-delay:.16s}
+.hero-copy > :nth-child(3){animation-delay:.24s}
+.hero-copy > :nth-child(4){animation-delay:.32s}
+.hero-copy > :nth-child(5){animation-delay:.40s}
+.hero-copy > :nth-child(6){animation-delay:.48s}
+
 .hero-copy{position:relative; z-index:2}
 .eyebrow-pill{
   display:inline-flex;
@@ -237,17 +345,30 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   width:7px; height:7px; border-radius:50%;
   background:var(--accent);
   box-shadow:0 0 10px var(--accent);
+  animation:pulseDot 2.2s ease-in-out infinite;
 }
+@keyframes pulseDot{
+  0%, 100%{transform:scale(1); box-shadow:0 0 8px var(--accent)}
+  50%{transform:scale(1.35); box-shadow:0 0 16px var(--accent)}
+}
+
 .hero-copy h1{
   font-size:clamp(2.8rem, 6vw, 4.75rem);
   font-weight:800;
   letter-spacing:-0.035em;
   line-height:1.02;
-  background:linear-gradient(135deg, #ffffff 0%, #dce9fa 58%, #f2c45a 100%);
+  background:linear-gradient(120deg, #ffffff 0%, #dce9fa 35%, #f5c352 55%, #ffffff 78%, #9cc4ff 100%);
+  background-size:220% auto;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
+  animation:heroFadeUp .8s var(--ease-out) .16s both, textShimmer 9s linear infinite;
 }
+@keyframes textShimmer{
+  0%{background-position:0% center}
+  100%{background-position:220% center}
+}
+
 .hero-tagline{
   font:400 1.25rem/1.45 var(--serif);
   font-style:italic;
@@ -273,7 +394,13 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   border-radius:12px;
   background:var(--bg-card);
   border:1px solid var(--border);
-  backdrop-filter:blur(8px);
+  backdrop-filter:blur(10px);
+  transition:transform .28s var(--ease-out), border-color .25s ease, box-shadow .28s ease;
+}
+.stat:hover{
+  transform:translateY(-3px);
+  border-color:var(--border-hover);
+  box-shadow:0 10px 26px rgba(2, 8, 16, 0.45);
 }
 .stat strong{
   display:block;
@@ -287,13 +414,15 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   margin-top:.15rem;
 }
 
-/* Action Buttons */
+/* Action Buttons with Primary Sheen */
 .actions{
   display:flex;
   flex-wrap:wrap;
   gap:.65rem;
 }
 .btn{
+  position:relative;
+  overflow:hidden;
   display:inline-flex;
   align-items:center;
   gap:.5rem;
@@ -306,29 +435,57 @@ nav a:hover::after, nav a.active::after{transform:scaleX(1)}
   text-decoration:none;
   backdrop-filter:blur(8px);
 }
-.btn svg{width:16px; height:16px; flex-shrink:0; opacity:.88}
+.btn svg{width:16px; height:16px; flex-shrink:0; opacity:.88; transition:transform .25s var(--ease-out)}
 .btn:hover{
   border-color:var(--border-hover);
   background:var(--bg-card-hover);
   color:var(--accent);
   transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(2, 8, 16, 0.35);
 }
+.btn:hover svg{transform:scale(1.12)}
 .btn.primary{
   background:var(--accent);
   color:#07111d;
   border-color:var(--accent);
-  box-shadow:0 8px 24px rgba(242, 169, 0, 0.24);
+  box-shadow:0 8px 24px rgba(242, 169, 0, 0.25);
 }
+.btn.primary::after{
+  content:"";
+  position:absolute;
+  top:0; left:-75%;
+  width:50%; height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.42), transparent);
+  transform:skewX(-22deg);
+  transition:left .65s var(--ease-out);
+}
+.btn.primary:hover::after{left:130%}
 .btn.primary:hover{
   background:#ffba1a;
   border-color:#ffba1a;
   color:#07111d;
-  box-shadow:0 12px 28px rgba(242, 169, 0, 0.34);
+  box-shadow:0 12px 30px rgba(242, 169, 0, 0.38);
 }
+
+/* Cursor-tracking Spotlight Surface for Cards */
+.spotlight{
+  position:relative;
+  overflow:hidden;
+}
+.spotlight::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 169, 0, 0.12), rgba(120, 178, 255, 0.05) 45%, transparent 72%);
+}
+.spotlight:hover::after{opacity:1}
 
 /* Main Sections */
 section{
-  padding:4.5rem 0;
+  padding:4.6rem 0;
   border-top:1px solid var(--border);
   position:relative;
 }
@@ -341,12 +498,21 @@ section{
   flex-wrap:wrap;
 }
 .sec-label{
-  display:block;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
   font:600 .78rem var(--head);
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--accent);
   margin-bottom:.45rem;
+}
+.sec-label::before{
+  content:"";
+  width:18px;
+  height:1.5px;
+  background:var(--accent);
+  display:inline-block;
 }
 .sec-head h2{
   font-size:clamp(1.75rem, 3.2vw, 2.35rem);
@@ -358,16 +524,52 @@ section{
   font-size:.96rem;
 }
 
-/* Featured Research Card */
+/* Featured Research Card with Live 3D Dual Platonic Solids Graphic */
 .research-card{
-  position:relative;
-  padding:2rem 2.2rem;
+  display:grid;
+  grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.75fr);
+  gap:2rem;
+  align-items:center;
+  padding:2.1rem 2.25rem;
   border-radius:var(--radius);
   background:linear-gradient(145deg, rgba(16, 33, 56, 0.9), rgba(10, 21, 37, 0.85));
   border:1px solid var(--border);
   border-left:4px solid var(--accent);
   box-shadow:var(--shadow);
+  transition:border-color .3s ease, transform .35s var(--ease-out);
 }
+.research-card:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-2px);
+}
+.platonic-stage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+  border-radius:12px;
+  background:radial-gradient(circle at center, rgba(120, 178, 255, 0.1), rgba(7, 17, 29, 0.5) 70%);
+  border:1px solid rgba(148, 179, 214, 0.14);
+}
+#platonic-canvas{
+  width:100%;
+  max-width:250px;
+  aspect-ratio:1;
+  display:block;
+  cursor:grab;
+}
+#platonic-canvas:active{cursor:grabbing}
+.platonic-caption{
+  font:500 .74rem var(--head);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:.35rem;
+  text-align:center;
+}
+
 .badge-row{
   display:flex;
   flex-wrap:wrap;
@@ -431,12 +633,12 @@ section{
   margin-top:1.4rem;
 }
 
-/* Experience Timeline */
+/* Experience Timeline with Scroll-Animated Track */
 .timeline{
   position:relative;
   display:grid;
   gap:1.5rem;
-  padding-left:2rem;
+  padding-left:2.1rem;
 }
 .timeline::before{
   content:"";
@@ -445,7 +647,19 @@ section{
   top:10px;
   bottom:10px;
   width:2px;
-  background:linear-gradient(to bottom, var(--accent), rgba(120, 178, 255, 0.25), transparent);
+  background:rgba(148, 179, 214, 0.16);
+}
+.timeline-fill{
+  position:absolute;
+  left:7px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(to bottom, var(--accent), var(--blue));
+  transform-origin:top center;
+  transform:scaleY(0);
+  box-shadow:0 0 12px rgba(242, 169, 0, 0.45);
+  transition:transform .25s ease-out;
 }
 .tl-item{
   position:relative;
@@ -453,17 +667,18 @@ section{
   border-radius:var(--radius);
   background:var(--bg-card);
   border:1px solid var(--border);
-  transition:border-color .25s ease, transform .25s ease, background .25s ease;
+  transition:border-color .25s ease, transform .3s var(--ease-out), background .25s ease, box-shadow .3s ease;
 }
 .tl-item:hover{
   border-color:var(--border-hover);
   background:var(--bg-card-hover);
-  transform:translateY(-2px);
+  transform:translateX(4px);
+  box-shadow:var(--shadow);
 }
 .tl-item::before{
   content:"";
   position:absolute;
-  left:-2rem;
+  left:-2.1rem;
   top:1.85rem;
   width:16px;
   height:16px;
@@ -471,6 +686,11 @@ section{
   background:var(--bg);
   border:3px solid var(--accent);
   box-shadow:0 0 0 4px rgba(242, 169, 0, 0.14);
+  transition:transform .3s var(--ease-out), box-shadow .3s ease;
+}
+.tl-item:hover::before{
+  transform:scale(1.22);
+  box-shadow:0 0 0 7px rgba(242, 169, 0, 0.22);
 }
 .tl-top{
   display:flex;
@@ -494,11 +714,12 @@ section{
   white-space:nowrap;
 }
 
-/* Projects Grid */
+/* Projects Grid with 3D Micro-Tilt */
 .project-grid{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:1.25rem;
+  perspective:1000px;
 }
 .project-card{
   display:flex;
@@ -513,23 +734,25 @@ section{
   color:var(--text);
   position:relative;
   overflow:hidden;
+  transform-style:preserve-3d;
+  transition:border-color .28s ease, background .28s ease, transform .3s var(--ease-out), box-shadow .3s ease;
 }
 .project-card::before{
   content:"";
   position:absolute;
   top:0; left:0; right:0;
   height:3px;
-  background:linear-gradient(90deg, var(--accent), var(--blue));
+  background:linear-gradient(90deg, var(--accent), var(--blue), var(--accent));
+  background-size:200% auto;
   opacity:.75;
-  transition:opacity .25s ease;
+  transition:opacity .25s ease, background-position .6s ease;
 }
 .project-card:hover{
   border-color:var(--border-hover);
   background:var(--bg-card-hover);
-  transform:translateY(-4px);
   box-shadow:var(--shadow);
 }
-.project-card:hover::before{opacity:1}
+.project-card:hover::before{opacity:1; background-position:100% center}
 .project-top{
   display:flex;
   align-items:center;
@@ -544,33 +767,38 @@ section{
   color:var(--accent);
 }
 .project-arrow{
-  width:32px; height:32px;
+  width:34px; height:34px;
   border-radius:50%;
   display:grid; place-items:center;
   background:rgba(148, 179, 214, 0.09);
   color:var(--muted);
-  transition:background .2s ease, color .2s ease, transform .2s ease;
+  transition:background .25s ease, color .25s ease, transform .3s var(--ease-out);
 }
 .project-card:hover .project-arrow{
   background:var(--accent);
   color:#07111d;
-  transform:translate(2px, -2px);
+  transform:translate(3px, -3px) rotate(10deg);
 }
 .project-card h3{font-size:1.35rem; margin-bottom:.45rem}
 .project-card p{color:var(--muted); font-size:.94rem; line-height:1.6}
 .project-url{font:500 .8rem var(--head); color:var(--subtle)}
 
-/* Grouped Skills */
+/* Grouped Skills with Cascading Pills */
 .skills-grid{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:1.25rem;
 }
 .skill-group{
-  padding:1.5rem;
+  padding:1.55rem;
   border-radius:var(--radius);
   background:var(--bg-card);
   border:1px solid var(--border);
+  transition:border-color .28s ease, transform .3s var(--ease-out);
+}
+.skill-group:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-3px);
 }
 .skill-group h3{
   font-size:1.05rem;
@@ -595,11 +823,13 @@ section{
   border:1px solid rgba(148, 179, 214, 0.16);
   padding:.36rem .78rem;
   border-radius:999px;
-  transition:border-color .2s ease, background .2s ease;
+  transition:transform .22s var(--ease-out), border-color .2s ease, background .2s ease, color .2s ease;
 }
 .pills li:hover{
-  border-color:rgba(242, 169, 0, 0.45);
+  transform:translateY(-2px) scale(1.03);
+  border-color:rgba(242, 169, 0, 0.55);
   background:var(--accent-soft);
+  color:#fff;
 }
 
 /* Clubs & Activities */
@@ -613,11 +843,12 @@ section{
   border-radius:var(--radius);
   background:var(--bg-card);
   border:1px solid var(--border);
-  transition:border-color .22s ease, transform .22s ease;
+  transition:border-color .25s ease, transform .3s var(--ease-out), box-shadow .3s ease;
 }
 .club-card:hover{
   border-color:var(--border-hover);
-  transform:translateY(-2px);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
 }
 .club-card h3{font-size:1.18rem; margin-bottom:.3rem}
 .club-card .meta{font-size:.84rem; color:var(--blue); margin-bottom:.9rem}
@@ -634,6 +865,12 @@ section{
   border-radius:var(--radius);
   background:var(--bg-card);
   border:1px solid var(--border);
+  transition:border-color .28s ease, transform .3s var(--ease-out), box-shadow .3s ease;
+}
+.edu-card:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
 }
 .edu-card h3{font-size:1.25rem; margin-bottom:.35rem}
 .edu-card .meta{color:var(--accent); font-size:.9rem; margin-bottom:1rem}
@@ -657,7 +894,9 @@ section{
   border:1px solid var(--border);
   padding:.38rem .85rem;
   border-radius:999px;
+  transition:transform .22s var(--ease-out), border-color .22s ease;
 }
+.lang-chip:hover{transform:translateY(-2px); border-color:var(--border-hover)}
 .lang-chip span{color:var(--accent); margin-left:.3rem}
 
 /* Contact Grid */
@@ -676,11 +915,13 @@ section{
   border:1px solid var(--border);
   text-decoration:none;
   color:var(--text);
+  transition:border-color .25s ease, background .25s ease, transform .3s var(--ease-out), box-shadow .3s ease;
 }
 a.contact-card:hover{
   border-color:var(--border-hover);
   background:var(--bg-card-hover);
-  transform:translateY(-2px);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
 }
 .contact-icon{
   width:42px; height:42px;
@@ -689,6 +930,12 @@ a.contact-card:hover{
   background:var(--accent-soft);
   color:var(--accent);
   flex-shrink:0;
+  transition:transform .3s var(--ease-out), background .25s ease, color .25s ease;
+}
+a.contact-card:hover .contact-icon{
+  transform:scale(1.08) rotate(-4deg);
+  background:var(--accent);
+  color:#07111d;
 }
 .contact-icon svg{width:20px; height:20px}
 .contact-card small{
@@ -722,14 +969,21 @@ footer .wrap{
 footer a{color:var(--muted); text-decoration:none}
 footer a:hover{color:var(--accent)}
 
-/* Scroll Reveal */
-.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+/* Staggered Scroll Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(26px) scale(0.985);
+  transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);
+  transition-delay:var(--d, 0ms);
+}
 .reveal.in{opacity:1; transform:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .portrait-geo polygon{animation:none; stroke-dashoffset:0}
+  #bg-canvas, .ambient-orbs{display:none}
+  .portrait-geo, .portrait-geo polygon, .portrait-stage::before, .portrait-blend, .hero-copy > *, .eyebrow-pill .dot, .hero-copy h1{animation:none !important; stroke-dashoffset:0}
   .reveal{opacity:1; transform:none; transition:none}
+  .timeline-fill{transform:scaleY(1)}
 }
 
 /* Responsive */
@@ -737,6 +991,7 @@ footer a:hover{color:var(--accent)}
   .hero-grid{grid-template-columns:1fr; gap:2rem; text-align:left}
   .portrait-stage{min-height:380px}
   .portrait-blend{max-width:340px}
+  .research-card{grid-template-columns:1fr}
   .project-grid, .skills-grid, .edu-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -754,11 +1009,19 @@ footer a:hover{color:var(--accent)}
 </head>
 <body>
 
-<header class="top">
+<!-- Subtle ambient lighting & interactive geometric constellation -->
+<div class="ambient-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="top" id="site-header">
   <div class="wrap">
     <a class="brand" href="#top">
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <rect width="100" height="100" rx="22" fill="#0d1d33" stroke="rgba(242,169,0,0.4)" stroke-width="4"/>
+        <rect width="100" height="100" rx="22" fill="#0d1d33" stroke="rgba(242,169,0,0.45)" stroke-width="4"/>
         <path d="M50 18 82 50 50 82 18 50Z M50 34 66 50 50 66 34 50Z" fill="none" stroke="#f2a900" stroke-width="6"/>
       </svg>
       <span>Pranav K Vinod</span>
@@ -774,16 +1037,17 @@ footer a:hover{color:var(--accent)}
     </nav>
     <a class="nav-cta" href="mailto:pranavkvinod22@gmail.com">Get in touch</a>
   </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
   <div class="hero-band">
     <div class="wrap hero-grid">
       <!-- LEFT: Stylized Digital-Art Portrait blended seamlessly into #07111d -->
-      <div class="portrait-stage">
+      <div class="portrait-stage" id="portrait-stage">
         <svg class="portrait-geo" id="geo" viewBox="0 0 400 400" aria-hidden="true"></svg>
         <div class="portrait-blend">
-          <img src="portrait.jpg?v=3" alt="Stylized digital-art portrait of Pranav K Vinod" width="896" height="1200" fetchpriority="high">
+          <img src="portrait.png?v=4" alt="Portrait of Pranav K Vinod" width="868" height="1024" fetchpriority="high">
         </div>
       </div>
 
@@ -800,15 +1064,15 @@ footer a:hover{color:var(--accent)}
         </p>
 
         <div class="highlights">
-          <div class="stat">
-            <strong>10.0 CGPA</strong>
+          <div class="stat spotlight">
+            <strong data-count="10.0" data-decimals="1" data-suffix=" CGPA">10.0 CGPA</strong>
             <span>Semester 1 · B.Tech CSE</span>
           </div>
-          <div class="stat">
+          <div class="stat spotlight">
             <strong>Published</strong>
             <span>ISROSET Journal · Feb 2026</span>
           </div>
-          <div class="stat">
+          <div class="stat spotlight">
             <strong>1st Place</strong>
             <span>CrashLab · Paradox IITM</span>
           </div>
@@ -851,23 +1115,31 @@ footer a:hover{color:var(--accent)}
         <p class="sec-sub">Peer-reviewed metric geometry work and ongoing interdisciplinary research.</p>
       </div>
 
-      <article class="research-card reveal">
-        <div class="badge-row">
-          <span class="badge amber">Published · Feb 2026</span>
-          <span class="badge">ISROSET Journal</span>
-          <span class="badge">Mathematics · Geometry</span>
+      <article class="research-card spotlight reveal">
+        <div>
+          <div class="badge-row">
+            <span class="badge amber">Published · Feb 2026</span>
+            <span class="badge">ISROSET Journal</span>
+            <span class="badge">Mathematics · Geometry</span>
+          </div>
+          <h3>On Inward 3D Geometric Progression for Dual Platonic Solids and Results</h3>
+          <p class="meta">Author · Mathematics · 11/2025 – 01/2026</p>
+          <ul class="clean-list">
+            <li>Accepted by the ISROSET journal and published in February 2026.</li>
+            <li>Ongoing research in Chemical Equipment Manufacturing (CEM), Geometry, Algebra, EVM Manufacturing and more.</li>
+            <li>Listed in the CETAA Placement Brochure.</li>
+            <li>Indexed on <a href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">ResearchGate</a>.</li>
+          </ul>
+          <div class="research-links">
+            <a class="btn" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">View on Google Scholar →</a>
+            <a class="btn" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">View on ResearchGate →</a>
+          </div>
         </div>
-        <h3>On Inward 3D Geometric Progression for Dual Platonic Solids and Results</h3>
-        <p class="meta">Author · Mathematics · 11/2025 – 01/2026</p>
-        <ul class="clean-list">
-          <li>Accepted by the ISROSET journal and published in February 2026.</li>
-          <li>Ongoing research in Chemical Equipment Manufacturing (CEM), Geometry, Algebra, EVM Manufacturing and more.</li>
-          <li>Listed in the CETAA Placement Brochure.</li>
-          <li>Indexed on <a href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">ResearchGate</a>.</li>
-        </ul>
-        <div class="research-links">
-          <a class="btn" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">View on Google Scholar →</a>
-          <a class="btn" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">View on ResearchGate →</a>
+
+        <!-- Interactive Live 3D Nested Dual Platonic Solids Graphic -->
+        <div class="platonic-stage">
+          <canvas id="platonic-canvas" width="320" height="320" role="img" aria-label="Interactive 3D wireframe of nested dual Platonic solids: cube and octahedron progression"></canvas>
+          <span class="platonic-caption">Interactive 3D Dual Solids · Drag to rotate</span>
         </div>
       </article>
     </div>
@@ -884,8 +1156,10 @@ footer a:hover{color:var(--accent)}
         <p class="sec-sub">Applied AI engineering, data quality assurance, and competitive analytical problem-solving.</p>
       </div>
 
-      <div class="timeline">
-        <article class="tl-item reveal">
+      <div class="timeline" id="exp-timeline">
+        <div class="timeline-fill" id="timeline-fill" aria-hidden="true"></div>
+
+        <article class="tl-item spotlight reveal" style="--d:0ms">
           <div class="tl-top">
             <div>
               <h3>AI + Software Engineering Intern (CSE)</h3>
@@ -903,7 +1177,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="tl-item reveal">
+        <article class="tl-item spotlight reveal" style="--d:110ms">
           <div class="tl-top">
             <div>
               <h3>Winners of CrashLab</h3>
@@ -919,7 +1193,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="tl-item reveal">
+        <article class="tl-item spotlight reveal" style="--d:220ms">
           <div class="tl-top">
             <div>
               <h3>AI Data Annotator</h3>
@@ -950,7 +1224,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <div class="project-grid">
-        <a class="project-card reveal" href="https://pranavkvinod108.wixsite.com/my-site-7" target="_blank" rel="noopener">
+        <a class="project-card spotlight tilt-card reveal" style="--d:0ms" href="https://pranavkvinod108.wixsite.com/my-site-7" target="_blank" rel="noopener">
           <div>
             <div class="project-top">
               <span class="project-tag">Founder Project · Wix</span>
@@ -962,7 +1236,7 @@ footer a:hover{color:var(--accent)}
           <span class="project-url">pranavkvinod108.wixsite.com/my-site-7</span>
         </a>
 
-        <a class="project-card reveal" href="https://2cubeai.com/" target="_blank" rel="noopener">
+        <a class="project-card spotlight tilt-card reveal" style="--d:110ms" href="https://2cubeai.com/" target="_blank" rel="noopener">
           <div>
             <div class="project-top">
               <span class="project-tag">Industry · UI/UX</span>
@@ -974,7 +1248,7 @@ footer a:hover{color:var(--accent)}
           <span class="project-url">2cubeai.com</span>
         </a>
 
-        <a class="project-card reveal" href="https://rscwb-i9xb.vercel.app/" target="_blank" rel="noopener">
+        <a class="project-card spotlight tilt-card reveal" style="--d:220ms" href="https://rscwb-i9xb.vercel.app/" target="_blank" rel="noopener">
           <div>
             <div class="project-top">
               <span class="project-tag">Web App · Vercel</span>
@@ -1001,7 +1275,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <div class="skills-grid">
-        <div class="skill-group reveal">
+        <div class="skill-group spotlight reveal" style="--d:0ms">
           <h3>Programming &amp; Web</h3>
           <ul class="pills">
             <li>Python</li>
@@ -1011,7 +1285,7 @@ footer a:hover{color:var(--accent)}
             <li>SQL (MySQL)</li>
           </ul>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group spotlight reveal" style="--d:110ms">
           <h3>AI, Data &amp; Design</h3>
           <ul class="pills">
             <li>UI/UX on Wix</li>
@@ -1021,7 +1295,7 @@ footer a:hover{color:var(--accent)}
             <li>Quality assurance</li>
           </ul>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group spotlight reveal" style="--d:220ms">
           <h3>Research &amp; Leadership</h3>
           <ul class="pills">
             <li>Research</li>
@@ -1048,7 +1322,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <div class="clubs-grid">
-        <article class="club-card reveal">
+        <article class="club-card spotlight reveal" style="--d:0ms">
           <h3>SCORE@CET</h3>
           <p class="meta">2026 – present · Department Representative, CSE</p>
           <ul class="clean-list">
@@ -1057,7 +1331,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="club-card reveal">
+        <article class="club-card spotlight reveal" style="--d:80ms">
           <h3>IEDC</h3>
           <p class="meta">2026 – present · Member, Research Subpanel</p>
           <ul class="clean-list">
@@ -1068,7 +1342,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="club-card reveal">
+        <article class="club-card spotlight reveal" style="--d:160ms">
           <h3>CET Union: Projects &amp; Paper Publication</h3>
           <p class="meta">2026 – present · Member, Research and Outreach</p>
           <ul class="clean-list">
@@ -1078,7 +1352,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="club-card reveal">
+        <article class="club-card spotlight reveal" style="--d:240ms">
           <h3>Heritage and Collectibles Society</h3>
           <p class="meta">2026 – present · Founder &amp; Chairman, HCS</p>
           <ul class="clean-list">
@@ -1088,7 +1362,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="club-card reveal">
+        <article class="club-card spotlight reveal" style="--d:320ms">
           <h3>Banedom</h3>
           <p class="meta">2026 – present · Member, Armwrestling Club of CET</p>
           <ul class="clean-list">
@@ -1113,7 +1387,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <div class="edu-grid">
-        <article class="edu-card reveal">
+        <article class="edu-card spotlight reveal" style="--d:0ms">
           <h3>College of Engineering Trivandrum, Kerala</h3>
           <p class="meta">B.Tech Computer Science and Engineering · 2029 batch</p>
           <ul class="clean-list">
@@ -1124,7 +1398,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
 
-        <article class="edu-card reveal">
+        <article class="edu-card spotlight reveal" style="--d:120ms">
           <h3>Indian Institute of Technology Madras</h3>
           <p class="meta">BS Data Science and Applications · Expected 2029</p>
           <ul class="clean-list">
@@ -1135,7 +1409,7 @@ footer a:hover{color:var(--accent)}
         </article>
       </div>
 
-      <div class="lang-bar reveal">
+      <div class="lang-bar spotlight reveal" style="--d:180ms">
         <h3>Languages</h3>
         <div class="lang-items">
           <span class="lang-chip">English <span>B1</span></span>
@@ -1158,7 +1432,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <div class="contact-grid">
-        <div class="contact-card reveal">
+        <div class="contact-card spotlight reveal" style="--d:0ms">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
@@ -1168,7 +1442,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </div>
 
-        <a class="contact-card reveal" href="tel:+917561014788">
+        <a class="contact-card spotlight reveal" style="--d:60ms" href="tel:+917561014788">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
@@ -1178,7 +1452,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </a>
 
-        <a class="contact-card reveal" href="mailto:pranavkvinod22@gmail.com">
+        <a class="contact-card spotlight reveal" style="--d:120ms" href="mailto:pranavkvinod22@gmail.com">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </div>
@@ -1188,7 +1462,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </a>
 
-        <a class="contact-card reveal" href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">
+        <a class="contact-card spotlight reveal" style="--d:180ms" href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           </div>
@@ -1198,7 +1472,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </a>
 
-        <a class="contact-card reveal" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">
+        <a class="contact-card spotlight reveal" style="--d:240ms" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </div>
@@ -1208,7 +1482,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </a>
 
-        <a class="contact-card reveal" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">
+        <a class="contact-card spotlight reveal" style="--d:300ms" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/><path d="m14 13 3 4"/></svg>
           </div>
@@ -1218,7 +1492,7 @@ footer a:hover{color:var(--accent)}
           </div>
         </a>
 
-        <a class="contact-card reveal" href="https://github.com/pqrst1080-crypto" target="_blank" rel="noopener">
+        <a class="contact-card spotlight reveal" style="--d:360ms" href="https://github.com/pqrst1080-crypto" target="_blank" rel="noopener">
           <div class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
           </div>
@@ -1241,12 +1515,14 @@ footer a:hover{color:var(--accent)}
 
 <script>
 (function(){
-  // Subtle nested-square geometric motif behind the portrait
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Nested-square geometric motif behind the portrait
   var svg = document.getElementById('geo');
   if (svg) {
     var pts = [[24,24],[376,24],[376,376],[24,376]], out = '';
     for (var i = 0; i < 12; i++) {
-      out += '<polygon pathLength="1" points="' + pts.map(function(p){ return p.join(','); }).join(' ') + '" style="animation-delay:' + (i * 0.1) + 's"/>';
+      out += '<polygon pathLength="1" points="' + pts.map(function(p){ return p.join(','); }).join(' ') + '" style="animation-delay:' + (i * 0.09) + 's"/>';
       pts = pts.map(function(p, k){
         var q = pts[(k + 1) % 4];
         return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
@@ -1255,9 +1531,33 @@ footer a:hover{color:var(--accent)}
     svg.innerHTML = out;
   }
 
-  // Smooth scroll-reveal for cards and sections
+  // 2. Scroll Progress Bar, Header Elevation & Experience Timeline Fill
+  var progressBar = document.getElementById('scroll-progress');
+  var siteHeader = document.getElementById('site-header');
+  var timeline = document.getElementById('exp-timeline');
+  var timelineFill = document.getElementById('timeline-fill');
+
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + pct + ')';
+    if (siteHeader) siteHeader.classList.toggle('scrolled', scrollTop > 20);
+
+    if (timeline && timelineFill && !reducedMotion) {
+      var rect = timeline.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var prog = (vh * 0.72 - rect.top) / (rect.height || 1);
+      prog = Math.min(1, Math.max(0, prog));
+      timelineFill.style.transform = 'scaleY(' + prog + ')';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 3. Smooth Scroll-Reveal with Stagger
   var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reducedMotion) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting) {
@@ -1271,7 +1571,7 @@ footer a:hover{color:var(--accent)}
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  // Active nav link highlight on scroll
+  // 4. Active Nav Link Highlight
   var navLinks = Array.from(document.querySelectorAll('header nav a'));
   var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
@@ -1285,6 +1585,250 @@ footer a:hover{color:var(--accent)}
       });
     }, { rootMargin: '-35% 0px -55% 0px' });
     sections.forEach(function(sec){ navObserver.observe(sec); });
+  }
+
+  // 5. Stat Count-Up Animation (10.0 CGPA)
+  if (!reducedMotion) {
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = performance.now();
+      var duration = 1200;
+      function step(now) {
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // 6. Cursor Spotlight on Cards & Subtle 3D Micro-Tilt on Project Cards
+  if (!reducedMotion) {
+    document.querySelectorAll('.spotlight').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    document.querySelectorAll('.tilt-card').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'translateY(-5px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function(){
+        card.style.transform = '';
+      });
+    });
+
+    // Subtle parallax on portrait stage
+    var stage = document.getElementById('portrait-stage');
+    if (stage && window.innerWidth > 960) {
+      window.addEventListener('pointermove', function(e){
+        var nx = (e.clientX / window.innerWidth - 0.5) * 10;
+        var ny = (e.clientY / window.innerHeight - 0.5) * 8;
+        stage.style.transform = 'translate3d(' + (-nx) + 'px, ' + (-ny) + 'px, 0)';
+      }, { passive: true });
+    }
+  }
+
+  // 7. Interactive Background Geometric Constellation Canvas
+  var bgCanvas = document.getElementById('bg-canvas');
+  if (bgCanvas && !reducedMotion) {
+    var bctx = bgCanvas.getContext('2d');
+    var bw = 0, bh = 0, nodes = [];
+    var pointer = { x: -9999, y: -9999 };
+
+    function resizeBg() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bw = window.innerWidth;
+      bh = window.innerHeight;
+      bgCanvas.width = bw * dpr;
+      bgCanvas.height = bh * dpr;
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(58, Math.max(24, Math.floor((bw * bh) / 28000)));
+      nodes = [];
+      for (var n = 0; n < count; n++) {
+        nodes.push({
+          x: Math.random() * bw,
+          y: Math.random() * bh,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 1.6 + 0.9,
+          amber: n % 4 === 0
+        });
+      }
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+    window.addEventListener('pointermove', function(e){ pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    window.addEventListener('pointerleave', function(){ pointer.x = -9999; pointer.y = -9999; });
+
+    function drawBg() {
+      bctx.clearRect(0, 0, bw, bh);
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < -20) a.x = bw + 20;
+        if (a.x > bw + 20) a.x = -20;
+        if (a.y < -20) a.y = bh + 20;
+        if (a.y > bh + 20) a.y = -20;
+
+        // Connect nearby nodes
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            var alpha = (1 - dist / 145) * 0.14;
+            bctx.strokeStyle = (a.amber || b.amber)
+              ? 'rgba(242, 169, 0, ' + (alpha * 0.9) + ')'
+              : 'rgba(120, 178, 255, ' + alpha + ')';
+            bctx.lineWidth = 0.8;
+            bctx.beginPath();
+            bctx.moveTo(a.x, a.y);
+            bctx.lineTo(b.x, b.y);
+            bctx.stroke();
+          }
+        }
+
+        // Subtle magnetic connection to cursor
+        var md = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+        if (md < 170) {
+          bctx.strokeStyle = 'rgba(242, 169, 0, ' + ((1 - md / 170) * 0.24) + ')';
+          bctx.lineWidth = 0.9;
+          bctx.beginPath();
+          bctx.moveTo(a.x, a.y);
+          bctx.lineTo(pointer.x, pointer.y);
+          bctx.stroke();
+        }
+
+        bctx.fillStyle = a.amber ? 'rgba(242, 169, 0, 0.55)' : 'rgba(120, 178, 255, 0.42)';
+        bctx.beginPath();
+        bctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        bctx.fill();
+      }
+      requestAnimationFrame(drawBg);
+    }
+    requestAnimationFrame(drawBg);
+  }
+
+  // 8. Interactive 3D Nested Dual Platonic Solids (Cube <-> Octahedron Progression)
+  var pCanvas = document.getElementById('platonic-canvas');
+  if (pCanvas) {
+    var pctx = pCanvas.getContext('2d');
+    var pw = pCanvas.width, ph = pCanvas.height;
+
+    function makeCube(s) {
+      var v = [
+        [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
+        [-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]
+      ];
+      var e = [
+        [0,1],[1,2],[2,3],[3,0],
+        [4,5],[5,6],[6,7],[7,4],
+        [0,4],[1,5],[2,6],[3,7]
+      ];
+      return { v: v, e: e };
+    }
+    function makeOcta(s) {
+      var v = [
+        [s,0,0],[-s,0,0],[0,s,0],[0,-s,0],[0,0,s],[0,0,-s]
+      ];
+      var e = [
+        [0,2],[0,3],[0,4],[0,5],
+        [1,2],[1,3],[1,4],[1,5],
+        [2,4],[4,3],[3,5],[5,2]
+      ];
+      return { v: v, e: e };
+    }
+
+    // Inward dual progression: Cube (1.0) -> Octahedron (1.0) -> Cube (1/3) -> Octahedron (1/3)
+    var layers = [
+      { shape: makeCube(1.0), color: 'rgba(120, 178, 255, 0.65)', width: 1.5, glow: 'rgba(120, 178, 255, 0.35)' },
+      { shape: makeOcta(1.0), color: 'rgba(242, 169, 0, 0.88)', width: 1.7, glow: 'rgba(242, 169, 0, 0.45)' },
+      { shape: makeCube(0.42), color: 'rgba(120, 178, 255, 0.78)', width: 1.3, glow: 'rgba(120, 178, 255, 0.35)' },
+      { shape: makeOcta(0.42), color: 'rgba(255, 211, 105, 0.95)', width: 1.2, glow: 'rgba(242, 169, 0, 0.5)' }
+    ];
+
+    var rotX = 0.55, rotY = 0.7, velX = 0.004, velY = 0.0085;
+    var dragging = false, lastX = 0, lastY = 0;
+
+    pCanvas.addEventListener('pointerdown', function(e){
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      pCanvas.setPointerCapture(e.pointerId);
+    });
+    pCanvas.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      rotY += dx * 0.012;
+      rotX += dy * 0.012;
+      velY = dx * 0.0025;
+      velX = dy * 0.0025;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    pCanvas.addEventListener('pointerup', function(){ dragging = false; });
+    pCanvas.addEventListener('pointercancel', function(){ dragging = false; });
+
+    function project(pt) {
+      var x = pt[0], y = pt[1], z = pt[2];
+      // Rotate Y
+      var cy = Math.cos(rotY), sy = Math.sin(rotY);
+      var x1 = x * cy - z * sy;
+      var z1 = x * sy + z * cy;
+      // Rotate X
+      var cx = Math.cos(rotX), sx = Math.sin(rotX);
+      var y2 = y * cx - z1 * sx;
+      var z2 = y * sx + z1 * cx;
+      var scale = 250 / (4.1 - z2);
+      return [pw / 2 + x1 * scale, ph / 2 + y2 * scale, z2];
+    }
+
+    function renderPlatonic() {
+      pctx.clearRect(0, 0, pw, ph);
+      if (!dragging && !reducedMotion) {
+        rotX += velX;
+        rotY += velY;
+        // Ease velocity gently back to calm ambient spin
+        velX += (0.004 - velX) * 0.03;
+        velY += (0.0085 - velY) * 0.03;
+      }
+
+      layers.forEach(function(layer){
+        var proj = layer.shape.v.map(project);
+        pctx.save();
+        pctx.strokeStyle = layer.color;
+        pctx.lineWidth = layer.width;
+        pctx.shadowColor = layer.glow;
+        pctx.shadowBlur = 10;
+        pctx.beginPath();
+        layer.shape.e.forEach(function(edge){
+          var p1 = proj[edge[0]], p2 = proj[edge[1]];
+          pctx.moveTo(p1[0], p1[1]);
+          pctx.lineTo(p2[0], p2[1]);
+        });
+        pctx.stroke();
+
+        // Vertex dots
+        pctx.fillStyle = layer.color;
+        proj.forEach(function(p){
+          pctx.beginPath();
+          pctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2);
+          pctx.fill();
+        });
+        pctx.restore();
+      });
+
+      if (!reducedMotion) requestAnimationFrame(renderPlatonic);
+    }
+    renderPlatonic();
   }
 })();
 </script>
