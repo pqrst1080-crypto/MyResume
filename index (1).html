@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav K Vinod – Computer Science, Research & Design</title>
+<meta name="description" content="Pranav K Vinod: B.Tech CSE at CET Trivandrum, BS Data Science at IIT Madras. Published mathematics researcher, data annotator, UI/UX designer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b2a55'/%3E%3Cpath d='M50 18 82 50 50 82 18 50Z M50 34 66 50 50 66 34 50Z' fill='none' stroke='%23f2a900' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2a55; --paper:#fafbfd; --chalk:#e6edf6; --text:#1b2633; --muted:#55657a; --amber:#f2a900; --line:#c9d4e3;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Newsreader",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#9cc0f5; --paper:#0a1626; --chalk:#112238; --text:#dde6f2; --muted:#93a4ba; --line:#27405f}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:1.125rem/1.65 var(--body)}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font:800 1.05rem var(--head);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap;font:500 .95rem var(--head)}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:4rem 0 3.5rem}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800;letter-spacing:-.03em}
+.hero p.lead{max-width:34rem;margin:1.2rem 0 1.6rem}
+.contact{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{font:700 .95rem var(--head);padding:.6rem 1rem;border:2px solid var(--ink);border-radius:4px;text-decoration:none;color:var(--ink)}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--amber)}
+.geo{width:100%;max-width:380px;justify-self:center}
+.geo polygon{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards}
+.geo polygon:nth-child(3n){stroke:var(--amber);stroke-width:2}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.geo polygon{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section>.wrap{display:grid;grid-template-columns:190px 1fr;gap:2rem}
+section h2{font-size:1.5rem}
+.item{margin-bottom:2.2rem}
+.item h3{font-size:1.3rem}
+.meta{font:500 .95rem var(--head);color:var(--muted);margin:.2rem 0 .6rem}
+ul{padding-left:1.1rem;margin:.4rem 0}
+li{margin:.3rem 0;max-width:68ch}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.pills li{margin:0;font:500 .95rem var(--head);background:var(--chalk);padding:.3rem .75rem;border-radius:999px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{display:block;padding:1.2rem;background:var(--chalk);border-left:5px solid var(--amber);text-decoration:none;color:var(--text)}
+.card strong{display:block;font:700 1.15rem var(--head);color:var(--ink)}
+.card span{font-size:1rem;color:var(--muted)}
+.card:hover{border-left-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:1rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}.geo{max-width:240px;order:-1;justify-self:start}
+  section>.wrap{grid-template-columns:1fr;gap:1rem}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Pranav K Vinod</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+    <a href="#clubs">Clubs</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Pranav K Vinod</h1>
+    <p class="lead">B.Tech Computer Science student at the College of Engineering Trivandrum (CET), pursuing a dual degree in BS Data Science at IIT Madras. I publish mathematics research, prepare data for machine learning, and design user-centred interfaces on Wix.</p>
+    <div class="contact">
+      <a class="btn fill" href="mailto:pranavkvinod22@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://www.researchgate.net/" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <svg class="geo" id="geo" viewBox="0 0 400 400" role="img" aria-label="Squares nested inside one another, each joining the midpoints of the one before it"></svg>
+</div>
+
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <div>
+    <div class="item">
+      <h3>On Inward 3D Geometric Progression for Dual Platonic Solids and Results</h3>
+      <p class="meta">Author · Mathematics · 11/2025 – 01/2026</p>
+      <ul>
+        <li>Accepted by the ISROSET journal and published in February 2026.</li>
+        <li>Ongoing research in Chemical Equipment Manufacturing (CEM), Geometry, Algebra, EVM Manufacturing and more.</li>
+        <li>Listed in the CETAA Placement Brochure.</li>
+        <li>Listed on <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/" target="_blank" rel="noopener">ResearchGate</a>.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div>
+    <div class="item">
+      <h3>Winners of CrashLab</h3>
+      <p class="meta">Paradox, IIT Madras · 06/2026</p>
+      <ul>
+        <li>Won 1st place in a multi-stage Aviation Accident Investigation challenge.</li>
+        <li>Analysed flight data, cockpit voice recordings, weather conditions and operational records to find the root cause of a simulated aircraft accident.</li>
+        <li>Wrote an evidence-driven investigation report with root cause analysis and actionable safety recommendations.</li>
+        <li>Presented and defended the conclusions before an expert Board of Inquiry.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>AI + Software Engineering Intern (CSE)</h3>
+      <p class="meta"><a href="https://2cubeai.com/" target="_blank" rel="noopener">2Cube AI</a>, Trivandrum / Dubai · 08/2026 – 11/2026</p>
+      <ul>
+        <li>Contributed to AI-powered software products and industry-level development workflows.</li>
+        <li>Trained in Agentic AI: AI agents, LLM integration, workflow automation and intelligent task execution.</li>
+        <li>Explored the design of agent-based systems for autonomous, task-oriented workflows.</li>
+        <li>Worked on UI/UX design for company products, improving usability through user-centred design.</li>
+        <li>Practised debugging and integrating AI capabilities into applications.</li>
+        <li>Turned functional requirements into technical implementations and interface designs.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>AI Data Annotator</h3>
+      <p class="meta">SIH Team 003, Trivandrum · 10/2025 – 11/2025</p>
+      <ul>
+        <li>Annotated datasets with precision to improve machine learning model training.</li>
+        <li>Ran quality assurance checks on labelled data.</li>
+        <li>Managed annotation tool settings to improve workflow and efficiency.</li>
+        <li>Applied team feedback to improve annotation processes.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="cards">
+    <a class="card" href="https://pranavkvinod108.wixsite.com/my-site-7" target="_blank" rel="noopener"><strong>LYTEYR</strong><span>UI design project built on Wix. Founder project, in the development stage.</span></a>
+    <a class="card" href="https://2cubeai.com/" target="_blank" rel="noopener"><strong>2CubeAI</strong><span>UI design project for the 2Cube AI company site.</span></a>
+    <a class="card" href="https://rscwb-i9xb.vercel.app/" target="_blank" rel="noopener"><strong>RSCWB</strong><span>UI design project hosted on Vercel.</span></a>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <ul class="pills">
+    <li>Python</li><li>Java</li><li>C</li><li>HTML, CSS, JS</li><li>SQL (MySQL)</li><li>UI/UX on Wix</li>
+    <li>Data annotation in CVAT</li><li>Data analysis</li><li>OSINT tools</li><li>Research</li><li>Quality assurance</li>
+    <li>Decision-making</li><li>Team collaboration</li><li>Attention to detail</li><li>Workload prioritisation</li><li>Multitasking</li>
+  </ul>
+</div></section>
+
+<section id="clubs"><div class="wrap">
+  <h2>Clubs and activities</h2>
+  <div class="two">
+    <div class="item"><h3>SCORE@CET</h3><p class="meta">2026 – present · Department Representative, CSE</p>
+      <ul><li>Department Coordinator, Computer Science, for the Summer Internship Program 2026.</li><li>Leading the CSE department towards research and excellence.</li></ul></div>
+    <div class="item"><h3>IEDC</h3><p class="meta">2026 – present · Member, Research Subpanel</p>
+      <ul><li>Active member of IEDC CET.</li><li>Drafted a plan for financial aid accumulation, IEDC 2026.</li><li>Planning and coordination of channelling in IEDC.</li><li>Founder of LYTEYR (development stage).</li></ul></div>
+    <div class="item"><h3>CET Union: Projects &amp; Paper Publication</h3><p class="meta">2026 – present · Member, Research and Outreach</p>
+      <ul><li>Project 100 contributor.</li><li>Ongoing research in various fields.</li><li>Research planning, project formation and publication aid at CET.</li></ul></div>
+    <div class="item"><h3>Banedom</h3><p class="meta">2026 – present · Member, Armwrestling Club of CET</p>
+      <ul><li>Focus on health and physique.</li><li>Practises kickboxing and Muay Thai.</li><li>Interested in martial arts and e-sports.</li></ul></div>
+    <div class="item"><h3>Heritage and Collectibles Society</h3><p class="meta">2026 – present · Founder &amp; Chairman, HCS</p>
+      <ul><li>Ran the quiz competition “Heritage Hunt”.</li><li>Organised Sangraha ’26 at Drishti ’26 and the Horror Room at Dhwani ’26, which was a great hit.</li><li>Brings new ideas to preserve heritage and grow extracurricular activities on campus.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div>
+    <div class="item">
+      <h3>College of Engineering Trivandrum, Kerala</h3>
+      <p class="meta">B.Tech Computer Science and Engineering · 2029 batch</p>
+      <ul>
+        <li>Scored a 10.0 CGPA in Semester 1.</li>
+        <li>Led the team that built the Halloween Night 2025 “Treasure Hunt” event webpage.</li>
+        <li>Published metric geometry research in the ISROSET Journal.</li>
+        <li>Attended workshops on Python development, PCB design and AI/ML principles.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Indian Institute of Technology Madras</h3>
+      <p class="meta">BS Data Science and Applications · Expected 2029</p>
+      <ul>
+        <li>Studying data science, artificial intelligence and computational applications.</li>
+        <li>Worked on data annotation projects with CVAT.</li>
+        <li>Attended workshops on Quantum Bits and AI-driven Sports Analytics.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Languages</h3>
+      <p class="meta">English B1 · Hindi B1 · Malayalam B2</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <ul style="list-style:none;padding:0">
+    <li>Kottayam, India 686503</li>
+    <li><a href="tel:+917561014788">+91 7561014788</a></li>
+    <li><a href="mailto:pranavkvinod22@gmail.com">pranavkvinod22@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">linkedin.com/in/pranav-k-vinod-689a14370</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Pranav K Vinod</div></footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('geo'),pts=[[40,40],[360,40],[360,360],[40,360]],out='';
+  for(var i=0;i<14;i++){
+    out+='<polygon pathLength="1" points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" style="animation-delay:'+(i*0.12)+'s"/>';
+    pts=pts.map(function(p,k){var q=pts[(k+1)%4];return [(p[0]+q[0])/2,(p[1]+q[1])/2]});
+  }
+  svg.innerHTML=out;
+})();
+</script>
+</body>
+</html>
