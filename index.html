@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav K Vinod — Computer Science, Research &amp; Design</title>
+<meta name="description" content="Pranav K Vinod: B.Tech CSE at CET Trivandrum, BS Data Science at IIT Madras. Published mathematics researcher, AI/software intern, data annotator, and UI/UX designer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2307111d'/%3E%3Cpath d='M50 16 84 50 50 84 16 50Z M50 33 67 50 50 67 33 50Z' fill='none' stroke='%23f2a900' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07111d;
+  --bg-elev:#0c1a2c;
+  --bg-card:rgba(13, 27, 46, 0.74);
+  --bg-card-hover:rgba(18, 36, 61, 0.92);
+  --text:#ecf2fa;
+  --muted:#94a8c4;
+  --subtle:#697e9c;
+  --accent:#f2a900;
+  --accent-soft:rgba(242, 169, 0, 0.13);
+  --accent-glow:rgba(242, 169, 0, 0.28);
+  --blue:#78b2ff;
+  --blue-soft:rgba(120, 178, 255, 0.12);
+  --border:rgba(148, 179, 214, 0.14);
+  --border-hover:rgba(242, 169, 0, 0.42);
+  --head:"Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --body:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --serif:"Newsreader", Georgia, serif;
+  --radius:14px;
+  --shadow:0 18px 45px rgba(2, 8, 16, 0.45);
+}
+
+*, *::before, *::after{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 1.02rem/1.7 var(--body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Subtle page-level ambient lighting */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(620px 520px at 14% 18%, rgba(120, 178, 255, 0.09), transparent 70%),
+    radial-gradient(560px 480px at 88% 12%, rgba(242, 169, 0, 0.07), transparent 70%),
+    radial-gradient(700px 560px at 50% 92%, rgba(24, 62, 114, 0.14), transparent 75%);
+}
+
+a{color:var(--blue); text-underline-offset:3px; transition:color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+h1, h2, h3, h4{font-family:var(--head); color:var(--text); line-height:1.12; margin:0; letter-spacing:-0.02em}
+p{margin:0}
+
+.wrap{max-width:1140px; margin:0 auto; padding:0 1.6rem}
+
+/* Top Navigation */
+header.top{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(7, 17, 29, 0.78);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+header.top .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.25rem;
+  min-height:68px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.65rem;
+  font:700 1.05rem var(--head);
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:-0.01em;
+}
+.brand svg{width:26px; height:26px; flex-shrink:0}
+nav{
+  display:flex;
+  align-items:center;
+  gap:1.35rem;
+  flex-wrap:wrap;
+  font:500 .9rem var(--body);
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+  padding:.25rem 0;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-2px;
+  height:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+nav a:hover, nav a.active{color:var(--text)}
+nav a:hover::after, nav a.active::after{transform:scaleX(1)}
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font:600 .86rem var(--head);
+  padding:.5rem .95rem;
+  border-radius:999px;
+  background:var(--accent-soft);
+  border:1px solid rgba(242, 169, 0, 0.38);
+  color:var(--accent);
+  text-decoration:none;
+}
+.nav-cta:hover{background:var(--accent); color:#07111d; border-color:var(--accent)}
+
+/* Hero — Portrait on the LEFT blended seamlessly with background */
+.hero-band{
+  position:relative;
+  padding:2.5rem 0 4.5rem;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(300px, 0.92fr) minmax(0, 1.18fr);
+  gap:3.25rem;
+  align-items:center;
+}
+.portrait-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:480px;
+}
+/* Soft ambient glow matching the portrait's cool left / warm amber right rim light */
+.portrait-stage::before{
+  content:"";
+  position:absolute;
+  inset:6% 4% 8% 4%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 72% 40%, rgba(242, 169, 0, 0.22), transparent 56%),
+    radial-gradient(circle at 28% 55%, rgba(120, 178, 255, 0.16), transparent 60%);
+  filter:blur(34px);
+  z-index:0;
+  pointer-events:none;
+}
+.portrait-geo{
+  position:absolute;
+  width:108%;
+  max-width:470px;
+  aspect-ratio:1;
+  z-index:0;
+  opacity:.34;
+  pointer-events:none;
+}
+.portrait-geo polygon{
+  fill:none;
+  stroke:rgba(120, 178, 255, 0.45);
+  stroke-width:1.1;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  animation:draw 2.6s ease forwards;
+}
+.portrait-geo polygon:nth-child(3n){stroke:rgba(242, 169, 0, 0.65); stroke-width:1.5}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.portrait-blend{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:440px;
+  aspect-ratio:3 / 4;
+  /* Multi-axis gradient mask so all four edges dissolve cleanly into #07111d */
+  -webkit-mask-image:
+    radial-gradient(ellipse 84% 88% at 50% 44%, #000 56%, rgba(0,0,0,0.85) 70%, transparent 98%);
+  mask-image:
+    radial-gradient(ellipse 84% 88% at 50% 44%, #000 56%, rgba(0,0,0,0.85) 70%, transparent 98%);
+}
+.portrait-blend img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  filter:contrast(1.03) saturate(1.04);
+  user-select:none;
+}
+/* Extra bottom mist to dissolve shoulders into the page canvas */
+.portrait-stage::after{
+  content:"";
+  position:absolute;
+  left:-4%;
+  right:-4%;
+  bottom:-2px;
+  height:32%;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(to top, var(--bg) 14%, rgba(7, 17, 29, 0.72) 55%, transparent 100%);
+}
+
+/* Right-hand Hero Content */
+.hero-copy{position:relative; z-index:2}
+.eyebrow-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  font:600 .82rem var(--head);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid rgba(242, 169, 0, 0.28);
+  padding:.38rem .85rem;
+  border-radius:999px;
+  margin-bottom:1.25rem;
+}
+.eyebrow-pill .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+}
+.hero-copy h1{
+  font-size:clamp(2.8rem, 6vw, 4.75rem);
+  font-weight:800;
+  letter-spacing:-0.035em;
+  line-height:1.02;
+  background:linear-gradient(135deg, #ffffff 0%, #dce9fa 58%, #f2c45a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-tagline{
+  font:400 1.25rem/1.45 var(--serif);
+  font-style:italic;
+  color:#c5d6ec;
+  margin:.9rem 0 1.1rem;
+}
+.hero-lead{
+  color:var(--muted);
+  max-width:54ch;
+  font-size:1.03rem;
+  margin-bottom:1.65rem;
+}
+
+/* Metric Highlights */
+.highlights{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:.85rem;
+  margin-bottom:1.85rem;
+}
+.stat{
+  padding:.85rem 1rem;
+  border-radius:12px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(8px);
+}
+.stat strong{
+  display:block;
+  font:700 1.15rem var(--head);
+  color:var(--text);
+}
+.stat span{
+  display:block;
+  font-size:.8rem;
+  color:var(--muted);
+  margin-top:.15rem;
+}
+
+/* Action Buttons */
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font:600 .9rem var(--head);
+  padding:.68rem 1.1rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--bg-card);
+  color:var(--text);
+  text-decoration:none;
+  backdrop-filter:blur(8px);
+}
+.btn svg{width:16px; height:16px; flex-shrink:0; opacity:.88}
+.btn:hover{
+  border-color:var(--border-hover);
+  background:var(--bg-card-hover);
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+.btn.primary{
+  background:var(--accent);
+  color:#07111d;
+  border-color:var(--accent);
+  box-shadow:0 8px 24px rgba(242, 169, 0, 0.24);
+}
+.btn.primary:hover{
+  background:#ffba1a;
+  border-color:#ffba1a;
+  color:#07111d;
+  box-shadow:0 12px 28px rgba(242, 169, 0, 0.34);
+}
+
+/* Main Sections */
+section{
+  padding:4.5rem 0;
+  border-top:1px solid var(--border);
+  position:relative;
+}
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1.5rem;
+  margin-bottom:2.4rem;
+  flex-wrap:wrap;
+}
+.sec-label{
+  display:block;
+  font:600 .78rem var(--head);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.45rem;
+}
+.sec-head h2{
+  font-size:clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight:700;
+}
+.sec-sub{
+  color:var(--muted);
+  max-width:44ch;
+  font-size:.96rem;
+}
+
+/* Featured Research Card */
+.research-card{
+  position:relative;
+  padding:2rem 2.2rem;
+  border-radius:var(--radius);
+  background:linear-gradient(145deg, rgba(16, 33, 56, 0.9), rgba(10, 21, 37, 0.85));
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  box-shadow:var(--shadow);
+}
+.badge-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-bottom:1rem;
+}
+.badge{
+  font:600 .78rem var(--head);
+  padding:.28rem .72rem;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border:1px solid rgba(120, 178, 255, 0.22);
+}
+.badge.amber{
+  background:var(--accent-soft);
+  color:var(--accent);
+  border-color:rgba(242, 169, 0, 0.3);
+}
+.research-card h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-style:italic;
+  font-size:clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height:1.25;
+  color:#ffffff;
+  margin-bottom:.5rem;
+}
+.meta{
+  font:500 .88rem var(--head);
+  color:var(--muted);
+  margin-bottom:1rem;
+}
+.clean-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:.55rem;
+}
+.clean-list li{
+  position:relative;
+  padding-left:1.25rem;
+  color:#cdd9e9;
+  font-size:.97rem;
+}
+.clean-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.research-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin-top:1.4rem;
+}
+
+/* Experience Timeline */
+.timeline{
+  position:relative;
+  display:grid;
+  gap:1.5rem;
+  padding-left:2rem;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:7px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(to bottom, var(--accent), rgba(120, 178, 255, 0.25), transparent);
+}
+.tl-item{
+  position:relative;
+  padding:1.65rem 1.85rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  transition:border-color .25s ease, transform .25s ease, background .25s ease;
+}
+.tl-item:hover{
+  border-color:var(--border-hover);
+  background:var(--bg-card-hover);
+  transform:translateY(-2px);
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-2rem;
+  top:1.85rem;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--bg);
+  border:3px solid var(--accent);
+  box-shadow:0 0 0 4px rgba(242, 169, 0, 0.14);
+}
+.tl-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-bottom:.75rem;
+}
+.tl-item h3{font-size:1.28rem; font-weight:700}
+.tl-org{font:500 .92rem var(--body); color:var(--blue); margin-top:.2rem}
+.tl-org a{color:var(--blue); text-decoration:none; border-bottom:1px dashed rgba(120, 178, 255, 0.45)}
+.tl-org a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.date-chip{
+  font:600 .8rem var(--head);
+  color:var(--muted);
+  background:rgba(148, 179, 214, 0.09);
+  border:1px solid var(--border);
+  padding:.3rem .72rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* Projects Grid */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:1.25rem;
+}
+.project-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1.25rem;
+  padding:1.65rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  text-decoration:none;
+  color:var(--text);
+  position:relative;
+  overflow:hidden;
+}
+.project-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--accent), var(--blue));
+  opacity:.75;
+  transition:opacity .25s ease;
+}
+.project-card:hover{
+  border-color:var(--border-hover);
+  background:var(--bg-card-hover);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+.project-card:hover::before{opacity:1}
+.project-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  margin-bottom:.75rem;
+}
+.project-tag{
+  font:600 .75rem var(--head);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+}
+.project-arrow{
+  width:32px; height:32px;
+  border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(148, 179, 214, 0.09);
+  color:var(--muted);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.project-card:hover .project-arrow{
+  background:var(--accent);
+  color:#07111d;
+  transform:translate(2px, -2px);
+}
+.project-card h3{font-size:1.35rem; margin-bottom:.45rem}
+.project-card p{color:var(--muted); font-size:.94rem; line-height:1.6}
+.project-url{font:500 .8rem var(--head); color:var(--subtle)}
+
+/* Grouped Skills */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:1.25rem;
+}
+.skill-group{
+  padding:1.5rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+}
+.skill-group h3{
+  font-size:1.05rem;
+  color:var(--accent);
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.pills li{
+  font:500 .86rem var(--body);
+  color:#dbe6f5;
+  background:rgba(120, 178, 255, 0.08);
+  border:1px solid rgba(148, 179, 214, 0.16);
+  padding:.36rem .78rem;
+  border-radius:999px;
+  transition:border-color .2s ease, background .2s ease;
+}
+.pills li:hover{
+  border-color:rgba(242, 169, 0, 0.45);
+  background:var(--accent-soft);
+}
+
+/* Clubs & Activities */
+.clubs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:1.25rem;
+}
+.club-card{
+  padding:1.55rem 1.65rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  transition:border-color .22s ease, transform .22s ease;
+}
+.club-card:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-2px);
+}
+.club-card h3{font-size:1.18rem; margin-bottom:.3rem}
+.club-card .meta{font-size:.84rem; color:var(--blue); margin-bottom:.9rem}
+
+/* Education & Languages */
+.edu-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:1.25rem;
+  margin-bottom:1.25rem;
+}
+.edu-card{
+  padding:1.75rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+}
+.edu-card h3{font-size:1.25rem; margin-bottom:.35rem}
+.edu-card .meta{color:var(--accent); font-size:.9rem; margin-bottom:1rem}
+.lang-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  padding:1.2rem 1.65rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+}
+.lang-bar h3{font-size:1.05rem}
+.lang-items{display:flex; flex-wrap:wrap; gap:.65rem}
+.lang-chip{
+  font:600 .86rem var(--head);
+  color:var(--text);
+  background:rgba(148, 179, 214, 0.09);
+  border:1px solid var(--border);
+  padding:.38rem .85rem;
+  border-radius:999px;
+}
+.lang-chip span{color:var(--accent); margin-left:.3rem}
+
+/* Contact Grid */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:1rem;
+}
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:.95rem;
+  padding:1.2rem 1.3rem;
+  border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  text-decoration:none;
+  color:var(--text);
+}
+a.contact-card:hover{
+  border-color:var(--border-hover);
+  background:var(--bg-card-hover);
+  transform:translateY(-2px);
+}
+.contact-icon{
+  width:42px; height:42px;
+  border-radius:11px;
+  display:grid; place-items:center;
+  background:var(--accent-soft);
+  color:var(--accent);
+  flex-shrink:0;
+}
+.contact-icon svg{width:20px; height:20px}
+.contact-card small{
+  display:block;
+  font:600 .74rem var(--head);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.contact-card strong{
+  display:block;
+  font:600 .94rem var(--body);
+  color:var(--text);
+  word-break:break-word;
+}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.2rem 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+footer .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+footer a{color:var(--muted); text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+/* Scroll Reveal */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .portrait-geo polygon{animation:none; stroke-dashoffset:0}
+  .reveal{opacity:1; transform:none; transition:none}
+}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr; gap:2rem; text-align:left}
+  .portrait-stage{min-height:380px}
+  .portrait-blend{max-width:340px}
+  .project-grid, .skills-grid, .edu-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  header.top .wrap{padding-top:.75rem; padding-bottom:.75rem; flex-wrap:wrap}
+  nav{gap:.9rem; font-size:.85rem}
+  .nav-cta{display:none}
+  .highlights{grid-template-columns:1fr}
+  .research-card{padding:1.45rem}
+  .timeline{padding-left:1.55rem}
+  .tl-item{padding:1.3rem}
+  .tl-item::before{left:-1.55rem}
+  section{padding:3.4rem 0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="22" fill="#0d1d33" stroke="rgba(242,169,0,0.4)" stroke-width="4"/>
+        <path d="M50 18 82 50 50 82 18 50Z M50 34 66 50 50 66 34 50Z" fill="none" stroke="#f2a900" stroke-width="6"/>
+      </svg>
+      <span>Pranav K Vinod</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:pranavkvinod22@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero-band">
+    <div class="wrap hero-grid">
+      <!-- LEFT: Stylized Digital-Art Portrait blended seamlessly into #07111d -->
+      <div class="portrait-stage">
+        <svg class="portrait-geo" id="geo" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <div class="portrait-blend">
+          <img src="portrait.jpg?v=3" alt="Stylized digital-art portrait of Pranav K Vinod" width="896" height="1200" fetchpriority="high">
+        </div>
+      </div>
+
+      <!-- RIGHT: Identity, Highlights & Links -->
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="dot"></span>
+          CET Trivandrum · IIT Madras
+        </div>
+        <h1>Pranav K Vinod</h1>
+        <p class="hero-tagline">Computer Science, Mathematics Research &amp; User-Centred Design</p>
+        <p class="hero-lead">
+          B.Tech Computer Science student at the College of Engineering Trivandrum (CET), pursuing a dual degree in BS Data Science at IIT Madras. I publish mathematics research, engineer AI-assisted workflows, prepare datasets for machine learning, and design user-centred interfaces on Wix.
+        </p>
+
+        <div class="highlights">
+          <div class="stat">
+            <strong>10.0 CGPA</strong>
+            <span>Semester 1 · B.Tech CSE</span>
+          </div>
+          <div class="stat">
+            <strong>Published</strong>
+            <span>ISROSET Journal · Feb 2026</span>
+          </div>
+          <div class="stat">
+            <strong>1st Place</strong>
+            <span>CrashLab · Paradox IITM</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="mailto:pranavkvinod22@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Google Scholar
+          </a>
+          <a class="btn" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/><path d="m14 13 3 4"/></svg>
+            ResearchGate
+          </a>
+          <a class="btn" href="https://github.com/pqrst1080-crypto" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">01 · Publications</span>
+          <h2>Research</h2>
+        </div>
+        <p class="sec-sub">Peer-reviewed metric geometry work and ongoing interdisciplinary research.</p>
+      </div>
+
+      <article class="research-card reveal">
+        <div class="badge-row">
+          <span class="badge amber">Published · Feb 2026</span>
+          <span class="badge">ISROSET Journal</span>
+          <span class="badge">Mathematics · Geometry</span>
+        </div>
+        <h3>On Inward 3D Geometric Progression for Dual Platonic Solids and Results</h3>
+        <p class="meta">Author · Mathematics · 11/2025 – 01/2026</p>
+        <ul class="clean-list">
+          <li>Accepted by the ISROSET journal and published in February 2026.</li>
+          <li>Ongoing research in Chemical Equipment Manufacturing (CEM), Geometry, Algebra, EVM Manufacturing and more.</li>
+          <li>Listed in the CETAA Placement Brochure.</li>
+          <li>Indexed on <a href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">ResearchGate</a>.</li>
+        </ul>
+        <div class="research-links">
+          <a class="btn" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">View on Google Scholar →</a>
+          <a class="btn" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">View on ResearchGate →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">02 · Track Record</span>
+          <h2>Experience</h2>
+        </div>
+        <p class="sec-sub">Applied AI engineering, data quality assurance, and competitive analytical problem-solving.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item reveal">
+          <div class="tl-top">
+            <div>
+              <h3>AI + Software Engineering Intern (CSE)</h3>
+              <div class="tl-org"><a href="https://2cubeai.com/" target="_blank" rel="noopener">2Cube AI</a> · Trivandrum / Dubai</div>
+            </div>
+            <span class="date-chip">08/2026 – 11/2026</span>
+          </div>
+          <ul class="clean-list">
+            <li>Contributed to AI-powered software products and industry-level development workflows.</li>
+            <li>Trained in Agentic AI: AI agents, LLM integration, workflow automation and intelligent task execution.</li>
+            <li>Explored the design of agent-based systems for autonomous, task-oriented workflows.</li>
+            <li>Worked on UI/UX design for company products, improving usability through user-centred design.</li>
+            <li>Practised debugging and integrating AI capabilities into applications.</li>
+            <li>Turned functional requirements into technical implementations and interface designs.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-top">
+            <div>
+              <h3>Winners of CrashLab</h3>
+              <div class="tl-org">Paradox, IIT Madras</div>
+            </div>
+            <span class="date-chip">06/2026</span>
+          </div>
+          <ul class="clean-list">
+            <li>Won 1st place in a multi-stage Aviation Accident Investigation challenge.</li>
+            <li>Analysed flight data, cockpit voice recordings, weather conditions and operational records to find the root cause of a simulated aircraft accident.</li>
+            <li>Wrote an evidence-driven investigation report with root cause analysis and actionable safety recommendations.</li>
+            <li>Presented and defended the conclusions before an expert Board of Inquiry.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-top">
+            <div>
+              <h3>AI Data Annotator</h3>
+              <div class="tl-org">SIH Team 003 · Trivandrum</div>
+            </div>
+            <span class="date-chip">10/2025 – 11/2025</span>
+          </div>
+          <ul class="clean-list">
+            <li>Annotated datasets with precision to improve machine learning model training.</li>
+            <li>Ran quality assurance checks on labelled data.</li>
+            <li>Managed annotation tool settings to improve workflow and efficiency.</li>
+            <li>Applied team feedback to improve annotation processes.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">03 · Selected Work</span>
+          <h2>Projects</h2>
+        </div>
+        <p class="sec-sub">Interfaces and web experiences designed for clarity, speed, and usability.</p>
+      </div>
+
+      <div class="project-grid">
+        <a class="project-card reveal" href="https://pranavkvinod108.wixsite.com/my-site-7" target="_blank" rel="noopener">
+          <div>
+            <div class="project-top">
+              <span class="project-tag">Founder Project · Wix</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>LYTEYR</h3>
+            <p>UI design project built on Wix. Founder project currently in the development stage.</p>
+          </div>
+          <span class="project-url">pranavkvinod108.wixsite.com/my-site-7</span>
+        </a>
+
+        <a class="project-card reveal" href="https://2cubeai.com/" target="_blank" rel="noopener">
+          <div>
+            <div class="project-top">
+              <span class="project-tag">Industry · UI/UX</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>2CubeAI</h3>
+            <p>UI design project crafted for the 2Cube AI company website.</p>
+          </div>
+          <span class="project-url">2cubeai.com</span>
+        </a>
+
+        <a class="project-card reveal" href="https://rscwb-i9xb.vercel.app/" target="_blank" rel="noopener">
+          <div>
+            <div class="project-top">
+              <span class="project-tag">Web App · Vercel</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>RSCWB</h3>
+            <p>UI design project deployed and hosted on Vercel.</p>
+          </div>
+          <span class="project-url">rscwb-i9xb.vercel.app</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">04 · Capabilities</span>
+          <h2>Skills</h2>
+        </div>
+        <p class="sec-sub">Bridging software fundamentals, machine learning data pipelines, and human-centred design.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Programming &amp; Web</h3>
+          <ul class="pills">
+            <li>Python</li>
+            <li>Java</li>
+            <li>C</li>
+            <li>HTML, CSS, JS</li>
+            <li>SQL (MySQL)</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>AI, Data &amp; Design</h3>
+          <ul class="pills">
+            <li>UI/UX on Wix</li>
+            <li>Data annotation in CVAT</li>
+            <li>Data analysis</li>
+            <li>OSINT tools</li>
+            <li>Quality assurance</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Research &amp; Leadership</h3>
+          <ul class="pills">
+            <li>Research</li>
+            <li>Decision-making</li>
+            <li>Team collaboration</li>
+            <li>Attention to detail</li>
+            <li>Workload prioritisation</li>
+            <li>Multitasking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUBS & ACTIVITIES -->
+  <section id="clubs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">05 · Campus Leadership</span>
+          <h2>Clubs &amp; Activities</h2>
+        </div>
+        <p class="sec-sub">Driving research culture, entrepreneurship, heritage preservation, and athletics at CET.</p>
+      </div>
+
+      <div class="clubs-grid">
+        <article class="club-card reveal">
+          <h3>SCORE@CET</h3>
+          <p class="meta">2026 – present · Department Representative, CSE</p>
+          <ul class="clean-list">
+            <li>Department Coordinator, Computer Science, for the Summer Internship Program 2026.</li>
+            <li>Leading the CSE department towards research and excellence.</li>
+          </ul>
+        </article>
+
+        <article class="club-card reveal">
+          <h3>IEDC</h3>
+          <p class="meta">2026 – present · Member, Research Subpanel</p>
+          <ul class="clean-list">
+            <li>Active member of IEDC CET.</li>
+            <li>Drafted a plan for financial aid accumulation, IEDC 2026.</li>
+            <li>Planning and coordination of channelling in IEDC.</li>
+            <li>Founder of LYTEYR (development stage).</li>
+          </ul>
+        </article>
+
+        <article class="club-card reveal">
+          <h3>CET Union: Projects &amp; Paper Publication</h3>
+          <p class="meta">2026 – present · Member, Research and Outreach</p>
+          <ul class="clean-list">
+            <li>Project 100 contributor.</li>
+            <li>Ongoing research in various fields.</li>
+            <li>Research planning, project formation and publication aid at CET.</li>
+          </ul>
+        </article>
+
+        <article class="club-card reveal">
+          <h3>Heritage and Collectibles Society</h3>
+          <p class="meta">2026 – present · Founder &amp; Chairman, HCS</p>
+          <ul class="clean-list">
+            <li>Ran the quiz competition “Heritage Hunt”.</li>
+            <li>Organised Sangraha ’26 at Drishti ’26 and the Horror Room at Dhwani ’26, which was a great hit.</li>
+            <li>Brings new ideas to preserve heritage and grow extracurricular activities on campus.</li>
+          </ul>
+        </article>
+
+        <article class="club-card reveal">
+          <h3>Banedom</h3>
+          <p class="meta">2026 – present · Member, Armwrestling Club of CET</p>
+          <ul class="clean-list">
+            <li>Focus on health and physique.</li>
+            <li>Practises kickboxing and Muay Thai.</li>
+            <li>Interested in martial arts and e-sports.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">06 · Academics</span>
+          <h2>Education</h2>
+        </div>
+        <p class="sec-sub">Dual-degree foundation across computer science engineering and data science.</p>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <h3>College of Engineering Trivandrum, Kerala</h3>
+          <p class="meta">B.Tech Computer Science and Engineering · 2029 batch</p>
+          <ul class="clean-list">
+            <li>Scored a 10.0 CGPA in Semester 1.</li>
+            <li>Led the team that built the Halloween Night 2025 “Treasure Hunt” event webpage.</li>
+            <li>Published metric geometry research in the ISROSET Journal.</li>
+            <li>Attended workshops on Python development, PCB design and AI/ML principles.</li>
+          </ul>
+        </article>
+
+        <article class="edu-card reveal">
+          <h3>Indian Institute of Technology Madras</h3>
+          <p class="meta">BS Data Science and Applications · Expected 2029</p>
+          <ul class="clean-list">
+            <li>Studying data science, artificial intelligence and computational applications.</li>
+            <li>Worked on data annotation projects with CVAT.</li>
+            <li>Attended workshops on Quantum Bits and AI-driven Sports Analytics.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="lang-bar reveal">
+        <h3>Languages</h3>
+        <div class="lang-items">
+          <span class="lang-chip">English <span>B1</span></span>
+          <span class="lang-chip">Hindi <span>B1</span></span>
+          <span class="lang-chip">Malayalam <span>B2</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label">07 · Connect</span>
+          <h2>Contact</h2>
+        </div>
+        <p class="sec-sub">Open to research collaborations, AI/software internships, and UI/UX projects.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <small>Location</small>
+            <strong>Kottayam, India 686503</strong>
+          </div>
+        </div>
+
+        <a class="contact-card reveal" href="tel:+917561014788">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <small>Phone</small>
+            <strong>+91 7561014788</strong>
+          </div>
+        </a>
+
+        <a class="contact-card reveal" href="mailto:pranavkvinod22@gmail.com">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div>
+            <small>Email</small>
+            <strong>pranavkvinod22@gmail.com</strong>
+          </div>
+        </a>
+
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/pranav-k-vinod-689a14370" target="_blank" rel="noopener">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </div>
+          <div>
+            <small>LinkedIn</small>
+            <strong>pranav-k-vinod-689a14370</strong>
+          </div>
+        </a>
+
+        <a class="contact-card reveal" href="https://scholar.google.com/citations?authuser=1&amp;user=7iwUJ9mxs7YC" target="_blank" rel="noopener">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <small>Google Scholar</small>
+            <strong>Pranav K Vinod</strong>
+          </div>
+        </a>
+
+        <a class="contact-card reveal" href="https://www.researchgate.net/profile/Pranav-Vinod-8/network" target="_blank" rel="noopener">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/><path d="m14 13 3 4"/></svg>
+          </div>
+          <div>
+            <small>ResearchGate</small>
+            <strong>Pranav-Vinod-8</strong>
+          </div>
+        </a>
+
+        <a class="contact-card reveal" href="https://github.com/pqrst1080-crypto" target="_blank" rel="noopener">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </div>
+          <div>
+            <small>GitHub</small>
+            <strong>pqrst1080-crypto</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pranav K Vinod</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Subtle nested-square geometric motif behind the portrait
+  var svg = document.getElementById('geo');
+  if (svg) {
+    var pts = [[24,24],[376,24],[376,376],[24,376]], out = '';
+    for (var i = 0; i < 12; i++) {
+      out += '<polygon pathLength="1" points="' + pts.map(function(p){ return p.join(','); }).join(' ') + '" style="animation-delay:' + (i * 0.1) + 's"/>';
+      pts = pts.map(function(p, k){
+        var q = pts[(k + 1) % 4];
+        return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      });
+    }
+    svg.innerHTML = out;
+  }
+
+  // Smooth scroll-reveal for cards and sections
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Active nav link highlight on scroll
+  var navLinks = Array.from(document.querySelectorAll('header nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          navLinks.forEach(function(link){
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(function(sec){ navObserver.observe(sec); });
+  }
+})();
+</script>
+</body>
+</html>
